@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toastify.js Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-12px) scale(0.95); }
+      to   { opacity: 1; transform: translateY(0)     scale(1);    }
+    }
+    @keyframes slideOut {
+      from { opacity: 1; transform: translateY(0)     scale(1);    }
+      to   { opacity: 0; transform: translateY(-12px) scale(0.95); }
+    }
+    .toast-enter { animation: slideIn 0.25s ease forwards; }
+    .toast-exit  { animation: slideOut 0.25s ease forwards; }
+  </style>
+</head>
+
+<body class="bg-gray-900 min-h-screen">
+
+  <!-- Toast container — position driven by JS -->
+  <div id="toast-root"></div>
+
+  <script src="script.js"></script>
+
+  <!-- Demo triggers -->
+  <script>
+    const notify = createToaster({ positionX: "right", positionY: "top", theme: "dark", duration: 3 });
+
+    notify("Download complete ✓");
+    setTimeout(() => notify("Check GitHub for the source code"), 3000);
+    setTimeout(() => notify("Another notification here",  { type: "success" }), 6000);
+    setTimeout(() => notify("Something went wrong",       { type: "error"   }), 9000);
+  </script>
+</body>
+
+</html>
